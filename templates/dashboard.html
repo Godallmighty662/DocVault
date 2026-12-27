@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block top %}<form method="post" action="{% url 'logout' %}" class="right">{% csrf_token %}<button>Logout</button></form>{% endblock %}
+{% block body %}
+{% for d in reminders %}<p class="notice"><b>Reminder:</b> {{ d.doc_type }} {% if d.expiry_date < today %}expired{% else %}expires{% endif %} on {{ d.expiry_date|date:"d-m-Y" }}.</p>{% endfor %}
+<h2>Upload document</h2>
+<form method="post" enctype="multipart/form-data">{% csrf_token %}
+  <label>Document type <select name="doc_type" required>{% for t in types %}<option>{{ t }}</option>{% endfor %}</select></label>
+  <label>File (PDF, JPG or PNG, max 2 MB) <input type="file" name="file" accept=".pdf,.jpg,.jpeg,.png" required></label>
+  <label>Expiry date (optional) <input type="date" name="expiry"></label>
+  <label><input type="checkbox" name="notify" checked> Notify me 1 month before expiry</label>
+  <button>Upload</button>
+</form>
+<h2>My documents</h2>
+<div class="scroll"><table>
+  <tr><th>Type</th><th>File</th><th>Expiry date</th><th>Renewal / information</th><th>Action</th></tr>
+  {% for d in docs %}
+  <tr>
+    <td>{{ d.doc_type }}</td>
+    <td><a href="{% url 'file' d.pk %}" target="_blank">{{ d.original_name }}</a></td>
+    <td>{{ d.expiry_date|date:"d-m-Y"|default:"Not set" }}</td>
+    <td><a class="button" href="{{ d.url }}" target="_blank" rel="noopener noreferrer">Learn more / Renew now</a><br><small>{{ d.note }}</small></td>
+    <td><form method="post" action="{% url 'delete' d.pk %}">{% csrf_token %}<button>Delete</button></form></td>
+  </tr>
+  {% empty %}<tr><td colspan="5">No documents uploaded yet.</td></tr>
+  {% endfor %}
+</table></div>
+{% endblock %}

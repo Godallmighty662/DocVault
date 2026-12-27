@@ -1,0 +1,8 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DocSafe</title><link rel="stylesheet" href="{% static 'style.css' %}"></head><body>
+<header>DocSafe Vault<small>Personal document storage and expiry reminders</small></header><main>
+{% block top %}{% endblock %}
+{% for m in messages %}<p class="notice">{{ m }}</p>{% endfor %}
+{% block body %}{% endblock %}
+</main></body></html>

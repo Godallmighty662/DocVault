@@ -1,0 +1,3 @@
+private_uploads/*
+!private_uploads/.gitkeep
+secret.key
